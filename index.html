@@ -208,7 +208,7 @@
             <button class="btn btn-danger" onclick="if(confirm('Delete?')){db.linen.splice(${idx},1);save()}">🗑️</button></td></tr>`).join('');
 
         // Report Table + COLOR RATINGS
-        let h = '<th>Staff</th><th>Role</th><th>Avg %</th><th>Rating</th>'; for(let i=1; i<=12; i++) h += `<th>W${i}</th>`;
+        let h = '<th>Staff</th><th>Role</th><th>Avg %</th><th>Rating</th>'; for(let i=1; i<=26; i++) h += `<th>W${i}</th>`;
         document.getElementById('reportHeader').innerHTML = h;
         document.getElementById('finalTableBody').innerHTML = db.staff.filter(s => s.name.toLowerCase().includes(rT) || s.prof.toLowerCase().includes(rT)).map(s => {
             const avg = s.scores.length ? (s.scores.reduce((a,b)=>a+b,0)/s.scores.length).toFixed(1) : 0;
@@ -220,7 +220,7 @@
             }
             return `<tr><td><strong>${s.name}</strong></td><td>${s.prof}</td><td>${avg}%</td>
             <td><span class="badge" style="background:${color}">${rating}</span></td>
-            ${Array(12).fill(0).map((_, i) => `<td>${s.scores[i] || '-'}</td>`).join('')}</tr>`;
+            ${Array(26).fill(0).map((_, i) => `<td>${s.scores[i] || '-'}</td>`).join('')}</tr>`;
         }).join('');
 
         document.getElementById('evalStaffSelect').innerHTML = `<option value="">Select Staff to Score...</option>` + db.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
